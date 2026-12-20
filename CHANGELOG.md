@@ -4,6 +4,12 @@
 ### Features
 
 * **icons:** add custom backgrounds and manifest generation ([048fccd](https://github.com/jenesei-software/jenesei-plugin-vite/commit/048fccd8fcdafd7f3b4dcf7695383a302357ef91))
+# [3.1.0](https://github.com/jenesei-software/jenesei-plugin-vite/compare/v3.0.3...v3.1.0) (2026-12-20)
+
+
+### Features
+
+* **icons:** add custom backgrounds and manifest generation ([048fccd](https://github.com/jenesei-software/jenesei-plugin-vite/commit/048fccd8fcdafd7f3b4dcf7695383a302357ef91))
 ## [3.0.3](https://github.com/jenesei-software/jenesei-plugin-vite/compare/v3.0.2...v3.0.3) (2026-10-28)
 ## [3.0.3](https://github.com/jenesei-software/jenesei-plugin-vite/compare/v3.0.2...v3.0.3) (2026-10-28)
 ## [3.0.2](https://github.com/jenesei-software/jenesei-plugin-vite/compare/v3.0.1...v3.0.2) (2026-10-28)
