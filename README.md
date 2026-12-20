@@ -19,13 +19,60 @@ Automatically generates icon files in various sizes and formats from a single so
 **Parameters:**
 - `sizesBackgroundTransparent: number[]` - Array of pixel sizes for transparent background icons
 - `sizesBackgroundWhite: number[]` - Array of pixel sizes for white background icons
+- `backgroundIcons?: IconBackgroundGroup[]` - Custom opaque background variants:
+  - `sizes: number[]` - pixel sizes;
+  - `background: string` - opaque CSS color (for example `#FBF5E4` or `#ffffff`);
+  - `suffix?: string` - filename suffix before `.png`, `-bg` by default; use `''` for `{prefix}-{size}x{size}.png`;
+  - `includeInManifest?: boolean` - include in generated manifest, `true` by default;
+  - `purpose?: string` - manifest purpose override.
 - `sizesFavicon: number[]` - Pixel sizes combined into one multi-size `.ico` file
 - `faviconFileName?: string` - ICO filename, `favicon.ico` by default
 - `pathFaviconOutputDirectory?: string` - Directory for the ICO, `pathOutputDirectory` by default
 - `faviconDensity?: number` - SVG rasterization density for the ICO, `384` by default
+- `iconDensity?: number` - SVG rasterization density for PNG icons, `300` by default
+- `manifest?: ManifestConfig` - Optional `manifest.webmanifest` generation:
+  - `path: string` - output path for the manifest file;
+  - `name: string`, `shortName?: string`, `description?: string`;
+  - `startUrl?: string`, `scope?: string`, `display?: string`, `orientation?: string`;
+  - `backgroundColor: string`, `themeColor: string`;
+  - `iconsPath: string` - public URL path to icons directory (for example `/assets/icons`);
+  - `prefix?: string` - manifest icon filename prefix, `props.prefix` by default;
+  - `maskableFromSize?: number` - sizes >= threshold get `purpose: 'any maskable'`;
+  - `faviconInManifest?: boolean` - include `favicon.ico` in manifest icons, `true` by default;
+  - `faviconPath?: string`, `faviconFileName?: string`;
+  - `extra?: Record<string, unknown>` - extra manifest fields (`shortcuts`, `categories`, etc.).
 - `prefix: string` - Filename prefix for generated icons
 - `pathInputFile: string` - Path to the source image file
 - `pathOutputDirectory: string` - Directory where generated icons will be saved
+
+Programmatic generation is also available without Vite:
+
+```typescript
+import { generateIcons } from '@jenesei-software/jenesei-plugin-vite'
+
+const result = await generateIcons({
+  pathInputFile: './public/assets/icons/icon.svg',
+  pathOutputDirectory: './public/assets/icons',
+  pathFaviconOutputDirectory: './public',
+  prefix: 'icon',
+  sizesBackgroundTransparent: [57, 64, 72, 76, 114, 120, 144, 152, 192, 256, 384, 512],
+  sizesBackgroundWhite: [],
+  backgroundIcons: [{ sizes: [180], background: '#FBF5E4', suffix: '', includeInManifest: false }],
+  sizesFavicon: [16, 32, 48],
+  faviconDensity: 300,
+  manifest: {
+    path: './public/manifest.webmanifest',
+    name: 'StassieWine',
+    shortName: 'StassieWine',
+    description: 'Личная коллекция вин',
+    backgroundColor: '#FBF5E4',
+    themeColor: '#6B031D',
+    iconsPath: '/assets/icons',
+    maskableFromSize: 192,
+    faviconInManifest: false,
+  },
+})
+```
 
 **Usage Example:**
 ```typescript
@@ -48,9 +95,11 @@ export default defineConfig({
 ```
 
 **Generated Files:**
-- `{prefix}-{size}x{size}.png` - Transparent background
+- `{prefix}-{size}x{size}.png` - Transparent background (or custom opaque background when `suffix: ''`)
 - `{prefix}-{size}x{size}-white.png` - White background
+- `{prefix}-{size}x{size}{suffix}.png` - Custom opaque background from `backgroundIcons`
 - `{faviconFileName}` - One ICO containing every size from `sizesFavicon` (PNG frames)
+- `{manifest.path}` - Web app manifest when `manifest` config is passed
 
 **Behaviour:**
 - Generation runs in the awaited `buildStart` hook, so every icon exists before Vite empties `outDir` and copies `publicDir` into it. Generated files are always present in the build output.
